@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>三角洲行动-辅助外挂</title>
+    <!-- 引入Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入Font Awesome图标 -->
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <!-- 引入动画库 -->
+    <link href="https://cdn.jsdelivr.net/npm/animate.css@4.1.1/animate.min.css" rel="stylesheet">
+    <link rel="icon" href="./df.qq.com-favicon.ico" type="image/x-icon">
+    <!-- 自定义Tailwind配置 -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#1ff797', // 主色调-紫蓝渐变核心色
+                        secondary: '#FF4655', // 辅助色-亮红
+                        dark: '#0F172A', // 深色背景
+                        light: '#E2E8F0', // 浅色文本
+                    },
+                    fontFamily: {
+                        gaming: ['Orbitron', 'sans-serif', 'Roboto'],
+                    },
+                }
+            }
+        }
+    </script>
+    <!-- 自定义样式 -->
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .text-shadow {
+                text-shadow: 0 0 10px rgba(18, 245, 177, 0.7);
+            }
+            .bg-glass {
+                background: rgba(15, 23, 42, 0.7);
+                backdrop-filter: blur(10px);
+            }
+            .bg-gradient-game {
+                background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
+            }
+            .hover-scale {
+                transition: transform 0.3s ease;
+            }
+            .hover-scale:hover {
+                transform: scale(1.05);
+            }
+        }
+    </style>
+    <!-- 引入谷歌字体 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Roboto:wght@300;400;500;700;900&display=swap"
+        rel="stylesheet">
+</head>
+
+<body class="font-gaming text-light bg-dark overflow-x-hidden">
+    <!-- 导航栏 -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 bg-glass">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold text-primary text-shadow flex items-center">
+                <i class="fa fa-gamepad mr-2"></i>
+                <span>三角洲行动辅助外挂</span>
+            </a>
+            <div class="hidden md:flex space-x-8">
+                <a href="#home" class="hover:text-primary transition-colors">首页</a>
+                <a href="#features" class="hover:text-primary transition-colors">辅助特色</a>
+                <!-- <a href="#trailer" class="hover:text-primary transition-colors">游戏视频</a> -->
+                <a href="#gallery" class="hover:text-primary transition-colors">辅助截图</a>
+                <!-- <a href="#preorder" class="hover:text-primary transition-colors">立即下载</a> -->
+            </div>
+            <button class="md:hidden text-2xl" id="menuBtn">
+                <i class="fa fa-bars"></i>
+            </button>
+        </div>
+        <!-- 移动端菜单 -->
+        <div id="mobileMenu" class="md:hidden hidden bg-dark absolute w-full">
+            <div class="container mx-auto px-4 py-3 flex flex-col space-y-4">
+                <a href="#home" class="py-2 hover:text-primary transition-colors">首页</a>
+                <a href="#features" class="py-2 hover:text-primary transition-colors">辅助特色</a>
+                <!-- <a href="#trailer" class="py-2 hover:text-primary transition-colors">游戏视频</a> -->
+                <a href="#gallery" class="py-2 hover:text-primary transition-colors">辅助截图</a>
+                <!-- <a href="#preorder" class="py-2 hover:text-primary transition-colors">立即下载</a> -->
+            </div>
+        </div>
+    </nav>
+
+    <!-- 英雄区 -->
+    <section id="home" class="relative h-screen flex items-center justify-center overflow-hidden">
+        <!-- 背景图 -->
+        <div class="absolute inset-0 z-0">
+            <!-- <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/c2bc7e73772847e7880bb581c2b47768.webp~tplv-a9rns2rl98-image.png?rcl=20251220234459630E05532C34CC5800C7&rk3s=8e244e95&rrcfp=dafada99&x-expires=2082469500&x-signature=P5kKhFbdGu5Qi9wqHZyQ%2Bkn9s9w%3D" 
+                 alt="游戏背景" 
+                 class="w-full h-full object-cover opacity-60"> -->
+            <img src="./head-bg.webp" alt="游戏背景" class="w-full h-full object-cover opacity-60">
+            <div class="absolute inset-0 bg-gradient-to-b from-dark/30 to-dark"></div>
+        </div>
+        <!-- 内容 -->
+        <div class="container mx-auto px-4 z-10 text-center">
+            <h1 class="text-[clamp(2.5rem,8vw,5rem)] font-black mb-4 animate__animated animate__fadeInUp text-shadow">
+                三角洲行动<span class="text-primary">辅助外挂</span>
+            </h1>
+            <p
+                class="text-[clamp(1rem,3vw,1.5rem)] mb-8 max-w-3xl mx-auto animate__animated animate__fadeInUp animate__delay-100">
+                吊打普通挂、比 DMA 更稳，大主播同款，直播专用，稳如泰山，过检测率 100%，封号包赔
+            </p>
+            <div
+                class="flex flex-col sm:flex-row justify-center gap-4 animate__animated animate__fadeInUp animate__delay-200">
+                <a href="https://papaya-kangaroo-75b3f7.netlify.app/"
+                    class="bg-primary hover:bg-primary/80 text-white py-3 px-8 rounded-lg font-bold hover-scale">
+                    移动端
+                </a>
+                <a href="https://papaya-kangaroo-75b3f7.netlify.app/"
+                    class="bg-primary hover:bg-primary/80 text-white py-3 px-8 rounded-lg font-bold hover-scale">
+                    PC端
+                </a>
+                <!-- <a href="#trailer"
+                    class="bg-transparent border-2 border-primary text-primary hover:bg-primary/20 py-3 px-8 rounded-lg font-bold hover-scale">
+                    游戏视频
+                </a> -->
+            </div>
+        </div>
+        <!-- 向下滚动箭头 -->
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate__animated animate__bounce infinite">
+            <a href="#features" class="text-primary text-3xl">
+                <i class="fa fa-angle-down"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- 游戏特色 -->
+    <section id="features" class="py-20 bg-gradient-game">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(1.8rem,5vw,3rem)] font-bold mb-4">游戏特色</h2>
+                <div class="w-20 h-1 bg-primary mx-auto"></div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- 特色1 -->
+                <div class="bg-glass rounded-xl p-6 hover-scale border border-primary/20">
+                    <div class="text-primary text-4xl mb-4">
+                        <i class="fa fa-globe"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">智能透视辅助</h3>
+                    <p class="text-light/80">
+                        精准显示敌人、队友及物资道具位置，支持方框透视、骨骼透视及全图雷达，结合先进科技实时掌控战场态势，帮助玩家在全网手游中玩转战场，提升战术判断力与物资收集效率。
+                    </p>
+                </div>
+                <!-- 特色2 -->
+                <div class="bg-glass rounded-xl p-6 hover-scale border border-primary/20">
+                    <div class="text-primary text-4xl mb-4">
+                        <i class="fa fa-fighter-jet"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">智能自瞄辅助</h3>
+                    <p class="text-light/80">
+                        自动锁定敌人关键部位，支持多模式瞄准与平滑弹道修正技术，让射击精准度大幅提升。无论是手游还是PC端，多功能自瞄助力玩家实现最稳操作体验。
+                    </p>
+                </div>
+                <!-- 特色3 -->
+                <div class="bg-glass rounded-xl p-6 hover-scale border border-primary/20">
+                    <div class="text-primary text-4xl mb-4">
+                        <i class="fa fa-users"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">高清物资显示</h3>
+                    <p class="text-light/80">
+                        智能支持多功能参数自定义调整，透视颜色、报警提醒等，满足不同玩法习惯，让每位玩家都能玩转专属辅助方案。配合防封机制，确保账号安全长期使用。
+                    </p>
+                </div>
+                <!-- 特色4 -->
+                <div class="bg-glass rounded-xl p-6 hover-scale border border-primary/20">
+                    <div class="text-primary text-4xl mb-4">
+                        <i class="fa fa-cogs"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">精准子弹追踪</h3>
+                    <p class="text-light/80">
+                        实时追踪子弹轨迹和命中情况，辅助玩家分析弹道偏差，快速调整射击策略，显著提升击杀效率。支持多款全网热门手游和竞技类游戏。
+                    </p>
+                </div>
+                <!-- 特色5 -->
+                <div class="bg-glass rounded-xl p-6 hover-scale border border-primary/20">
+                    <div class="text-primary text-4xl mb-4">
+                        <i class="fa fa-book"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">无后坐力辅助</h3>
+                    <p class="text-light/80">
+                        智能抵消武器后坐力，保持射击稳定，减少弹道偏移，帮助玩家在高强度对战中保持精准，提升操作流畅性和游戏乐趣。
+                    </p>
+                </div>
+                <!-- 特色6 -->
+                <div class="bg-glass rounded-xl p-6 hover-scale border border-primary/20">
+                    <div class="text-primary text-4xl mb-4">
+                        <i class="fa fa-trophy"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">用户自定义设置</h3>
+                    <p class="text-light/80">
+                        支持多功能参数自定义调整，如瞄准速度、透视颜色、报警提醒等，满足不同玩法习惯，让每位玩家都能玩转专属辅助方案。
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- 游戏截图 -->
+    <section id="gallery" class="py-20 bg-gradient-game">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(1.8rem,5vw,3rem)] font-bold mb-4">辅助截图</h2>
+                <div class="w-20 h-1 bg-primary mx-auto"></div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                <!-- 截图1 -->
+                <div class="rounded-xl overflow-hidden hover-scale">
+                    <img src="./1.jpg"
+                        alt="辅助截图1" class="w-full h-64 object-cover">
+                </div>
+                <!-- 截图2 -->
+                <div class="rounded-xl overflow-hidden hover-scale">
+                    <img src="./2.jpg"
+                        alt="辅助截图2" class="w-full h-64 object-cover">
+                </div>
+                <!-- 截图3 -->
+                <div class="rounded-xl overflow-hidden hover-scale">
+                    <img src="./3.webp"
+                        alt="辅助截图3" class="w-full h-64 object-cover">
+                </div>
+                <!-- 截图4 -->
+                <div class="rounded-xl overflow-hidden hover-scale">
+                    <img src="./4.webp"
+                        alt="辅助截图4" class="w-full h-64 object-cover">
+                </div>
+                <!-- 截图5 -->
+                <div class="rounded-xl overflow-hidden hover-scale">
+                    <img src="./5.webp"
+                        alt="辅助截图5" class="w-full h-64 object-cover">
+                </div>
+                <!-- 截图6 -->
+                <div class="rounded-xl overflow-hidden hover-scale">
+                    <img src="./6.webp"
+                        alt="辅助截图6" class="w-full h-64 object-cover">
+                </div>
+                <!-- 截图7 -->
+                <div class="rounded-xl overflow-hidden hover-scale">
+                    <img src="./7.jpg"
+                        alt="辅助截图6" class="w-full h-64 object-cover">
+                </div>
+                <!-- 截图8 -->
+                <div class="rounded-xl overflow-hidden hover-scale">
+                    <img src="./8.jpg"
+                        alt="辅助截图6" class="w-full h-64 object-cover">
+                </div>
+                <!-- 截图9 -->
+                <div class="rounded-xl overflow-hidden hover-scale">
+                    <img src="./9.jpg"
+                        alt="辅助截图6" class="w-full h-64 object-cover">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 预约下载 -->
+    <!-- <section id="preorder" class="py-20 bg-dark relative">
+        <div class="absolute inset-0 z-0 opacity-20">
+            <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/c2bc7e73772847e7880bb581c2b47768.webp~tplv-a9rns2rl98-image.png?rcl=20251220234459630E05532C34CC5800C7&rk3s=8e244e95&rrcfp=dafada99&x-expires=2082469500&x-signature=P5kKhFbdGu5Qi9wqHZyQ%2Bkn9s9w%3D"
+                alt="背景" class="w-full h-full object-cover">
+        </div>
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="max-w-2xl mx-auto bg-glass rounded-2xl p-8 border border-primary/20">
+                <button type="submit"
+                    class="w-full bg-primary hover:bg-primary/80 text-white py-3 rounded-lg font-bold hover-scale transition-colors">
+                    立即下载
+                </button>
+            </div>
+        </div>
+    </section> -->
+    <!-- 常见问题 -->
+    <section class="py-20 bg-gradient-game">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(1.8rem,5vw,3rem)] font-bold mb-4">常见问题</h2>
+                <div class="w-20 h-1 bg-primary mx-auto"></div>
+            </div>
+
+            <div class="max-w-3xl mx-auto space-y-6">
+                <!-- 问题1 -->
+                <button
+                    class="faq-toggle w-full text-left p-6 focus:outline-none flex justify-between items-center border border-primary/20">
+                    <span class="text-xl font-semibold">Q:三角洲行动辅助工具支持哪些平台？</span>
+                    <i class="fa fa-plus text-primary transition-transform duration-300"></i>
+                </button>
+                <!-- 明确标注内容容器，与 JS 中的 nextElementSibling 对应 -->
+                <div class="faq-content-wrapper">
+                    <div class="faq-content hidden px-6 pb-6">
+                        <p class="text-light/80">
+                            A: 我们的辅助工具目前支持PC端、iOS和Android平台...
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 问题2 -->
+                <button
+                    class="faq-toggle w-full text-left p-6 focus:outline-none flex justify-between items-center border border-primary/20">
+                    <span class="text-xl font-semibold">Q:使用辅助工具会导致账号被封禁吗？</span>
+                    <i class="fa fa-plus text-primary transition-transform duration-300"></i>
+                </button>
+                <!-- 明确标注内容容器，与 JS 中的 nextElementSibling 对应 -->
+                <div class="faq-content-wrapper">
+                    <div class="faq-content hidden px-6 pb-6">
+                        <p class="text-light/80">
+                            A: 我们的辅助工具采用了先进的反检测技术，严格遵守游戏规则，仅提供辅助功能而不修改游戏核心数据。至今未有用户因使用我们的工具被封禁的报告，但我们建议您合理使用辅助功能，避免过度依赖。
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 问题3 -->
+                <button
+                    class="faq-toggle w-full text-left p-6 focus:outline-none flex justify-between items-center border border-primary/20">
+                    <span class="text-xl font-semibold">Q:如何更新和安装辅助工具？</span>
+                    <i class="fa fa-plus text-primary transition-transform duration-300"></i>
+                </button>
+                <!-- 明确标注内容容器，与 JS 中的 nextElementSibling 对应 -->
+                <div class="faq-content-wrapper">
+                    <div class="faq-content hidden px-6 pb-6">
+                        <p class="text-light/80">
+                            A: 根据需求点击“PC端”或“移动端”按钮，根据您的设备选择相应版本。付费完成后，辅助外挂下载地址会发送到支付时预留的邮箱，按说明使用，版本更新提示发送邮箱请留意。
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 问题4 -->
+                <button
+                    class="faq-toggle w-full text-left p-6 focus:outline-none flex justify-between items-center border border-primary/20">
+                    <span class="text-xl font-semibold">Q:辅助工具是否需要付费使用？</span>
+                    <i class="fa fa-plus text-primary transition-transform duration-300"></i>
+                </button>
+                <!-- 明确标注内容容器，与 JS 中的 nextElementSibling 对应 -->
+                <div class="faq-content-wrapper">
+                    <div class="faq-content hidden px-6 pb-6">
+                        <p class="text-light/80">
+                            A: 我们提供PC、移动端两种选择，本站承诺一次购买终身使用，免费更新升级。
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 问题5 -->
+                <!-- <button
+                    class="faq-toggle w-full text-left p-6 focus:outline-none flex justify-between items-center border border-primary/20">
+                    <span class="text-xl font-semibold">Q:遇到技术问题时如何获得支持？</span>
+                    <i class="fa fa-plus text-primary transition-transform duration-300"></i>
+                </button> -->
+                <!-- 明确标注内容容器，与 JS 中的 nextElementSibling 对应 -->
+                <!-- <div class="faq-content-wrapper">
+                    <div class="faq-content hidden px-6 pb-6">
+                        <p class="text-light/80">
+                            A: 您可以通过以下方式获得支持：1) 查看我们的帮助中心文档；2) 加入官方的官方Discord社区寻求其他用户帮助；3)
+                            联系我们的在线客服，工作时间为每天9:00-22:00。高级版用户将获得优先响应服务。
+                        </p>
+                    </div>
+                </div> -->
+            </div>
+        </div>
+    </section>
+    <!-- 页脚 -->
+    <footer class="bg-dark border-t border-primary/20 py-8">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-4 md:mb-0">
+                    <a href="#"
+                        class="text-2xl font-bold text-primary text-shadow flex items-center justify-center md:justify-start">
+                        <i class="fa fa-gamepad mr-2"></i>
+                        <span>三角洲行动-辅助</span>
+                    </a>
+                    <p class="text-light/60 text-sm mt-2 text-center md:text-left">© 2025 三角洲行动辅助 版权所有</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // 导航栏滚动效果
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('py-2', 'bg-dark');
+                navbar.classList.remove('py-3', 'bg-glass');
+            } else {
+                navbar.classList.add('py-3', 'bg-glass');
+                navbar.classList.remove('py-2', 'bg-dark');
+            }
+        });
+
+        // 移动端菜单切换
+        const menuBtn = document.getElementById('menuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            const icon = menuBtn.querySelector('i');
+            if (icon.classList.contains('fa-bars')) {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            } else {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            }
+        });
+
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    // 关闭移动端菜单
+                    if (!mobileMenu.classList.contains('hidden')) {
+                        mobileMenu.classList.add('hidden');
+                        const icon = menuBtn.querySelector('i');
+                        icon.classList.remove('fa-times');
+                        icon.classList.add('fa-bars');
+                    }
+                }
+            });
+        });
+        // FAQ折叠功能
+        // FAQ折叠功能 - 修复版
+        document.querySelectorAll('.faq-toggle').forEach(toggle => {
+            toggle.addEventListener('click', () => {
+                // 1. 获取下一个兄弟元素（faq-content 的父容器）
+                const contentContainer = toggle.nextElementSibling;
+                // 2. 空值判断：如果没有下一个兄弟元素，直接返回
+                if (!contentContainer) return;
+
+                // 3. 获取内容区域和图标
+                const content = contentContainer.querySelector('.faq-content');
+                const icon = toggle.querySelector('i');
+                // 4. 再次空值判断，防止元素不存在
+                if (!content || !icon) return;
+
+                // 切换内容显示/隐藏
+                content.classList.toggle('hidden');
+
+                // 切换图标
+                if (icon.classList.contains('fa-plus')) {
+                    icon.classList.remove('fa-plus');
+                    icon.classList.add('fa-minus', 'rotate-45');
+                } else {
+                    icon.classList.remove('fa-minus', 'rotate-45');
+                    icon.classList.add('fa-plus');
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>
